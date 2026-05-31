@@ -1,0 +1,17 @@
+.full-width {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+mat-dialog-content {
+  min-width: 400px;
+  padding-top: 10px;
+}
+
+mat-dialog-actions {
+  padding: 15px 0 5px 0;
+}
+
+button[mat-raised-button] {
+  min-width: 140px;
+}

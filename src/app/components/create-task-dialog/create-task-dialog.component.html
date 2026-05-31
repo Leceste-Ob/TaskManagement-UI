@@ -1,0 +1,83 @@
+<h2 mat-dialog-title>Nueva tarea</h2>
+
+<mat-dialog-content>
+
+  <form [formGroup]="taskForm">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Título</mat-label>
+
+      <input
+        matInput
+        formControlName="title"
+        placeholder="Ingrese el título">
+
+      @if(taskForm.get('title')?.hasError('required')) {
+        <mat-error>
+          El título es obligatorio
+        </mat-error>
+      }
+
+      @if(taskForm.get('title')?.hasError('minlength')) {
+        <mat-error>
+          Mínimo 3 caracteres
+        </mat-error>
+      }
+
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+
+      <mat-label>Descripción</mat-label>
+
+      <textarea
+        matInput
+        rows="4"
+        formControlName="description"
+        placeholder="Ingrese la descripción">
+      </textarea>
+
+      @if(taskForm.get('description')?.hasError('required')) {
+        <mat-error>
+          La descripción es obligatoria
+        </mat-error>
+      }
+
+      @if(taskForm.get('description')?.hasError('minlength')) {
+        <mat-error>
+          Mínimo 5 caracteres
+        </mat-error>
+      }
+
+    </mat-form-field>
+
+  </form>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+
+  <button
+    mat-button
+    type="button"
+    (click)="onCancel()">
+
+    Cancelar
+  </button>
+
+  <button
+    mat-raised-button
+    color="primary"
+    type="button"
+    [disabled]="taskForm.invalid || isLoading"
+    (click)="onSubmit()">
+
+    @if(isLoading) {
+      Guardando...
+    } @else {
+      Agregar tarea
+    }
+
+  </button>
+
+</mat-dialog-actions>
